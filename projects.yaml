@@ -1,0 +1,5 @@
+# Registry of known projects: name → absolute path.
+# Added by the `init` skill, one entry per project.
+# Example:
+#   my-api: /Users/ben/Projects/my-api
+projects: {}

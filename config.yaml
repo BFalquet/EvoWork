@@ -1,0 +1,31 @@
+# EvoWork engine defaults.
+# A project's .evowork/config.yaml overrides any of these per project.
+
+# How many verify→rework cycles before an issue is marked blocked.
+max_attempts: 3
+
+# Default autonomy for newly registered projects. Bump per project after
+# clean runs. 1 = supervised, 2 = trusted plan, 3 = autonomous local,
+# 4 = full auto.
+autonomy_level: 1
+
+# How many implementers may run in parallel per project.
+max_parallel: 3
+
+# Model tiers. Bind these to whatever your runtime offers. A failed attempt
+# is a reason to move an issue up a tier.
+tiers:
+  light:    # mechanical work: renames, config, boilerplate
+    model: "set-me"
+  standard: # default
+    model: "set-me"
+  deep:     # subtle, cross-cutting, or previously failed work
+    model: "set-me"
+
+# Control files that must never be committed into a target repo's branch.
+# The worktree skill adds these to .git/info/exclude in every new worktree.
+control_files:
+  - .evowork-brief.md
+  - .evowork-report.md
+  - .evowork-progress.md
+  - .evowork-verdict.md
