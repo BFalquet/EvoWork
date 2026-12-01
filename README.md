@@ -11,6 +11,39 @@ own memory in a `.evowork/` folder next to its code.
 
 ---
 
+## Install
+
+EvoWork is markdown and git — there is no installer and nothing to build.
+Per machine, three one-time steps:
+
+```bash
+# 1. Clone the engine (anywhere you like)
+git clone https://github.com/BFalquet/EvoWork ~/Projects/EvoWork
+
+# 2. Symlink it to ~/EvoWork — the skills reference that path
+ln -s ~/Projects/EvoWork ~/EvoWork
+```
+
+3. **Add the pointer** to your agent tool's *user-level* config — the file it
+   reads in every session (e.g. `~/.claude/CLAUDE.md`, or Kimi Code's
+   user-scope AGENTS.md):
+
+   ```markdown
+   ## EvoWork
+   "evowork" commands → read ~/EvoWork/AGENTS.md and follow its skills.
+   ```
+
+That's the whole install. `evowork` now means something in every session on
+that machine. Updating is `git -C ~/EvoWork pull`.
+
+No global pointer? Type the long form once per session instead:
+`read ~/EvoWork/AGENTS.md and run the init skill on this project`.
+
+One more step before the first real run: open `config.yaml` and bind the
+model tiers (`light` / `standard` / `deep`) to models your tool actually has.
+
+---
+
 ## Quick start
 
 Open an agent session inside any project and say:
@@ -21,7 +54,8 @@ evowork init
 
 This creates `.evowork/` in the project, writes the one-page map, registers
 the project in the engine, and adds a two-line pointer to the project's
-`AGENTS.md`. From then on, in that project:
+`AGENTS.md` — so later sessions (and teammates, once they install the engine)
+pick EvoWork up automatically. From then on, in that project:
 
 ```
 evowork: fix the timeout bug in the API client (Jira 1456)
